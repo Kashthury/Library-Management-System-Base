@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AlertTriangle, Eye, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import Modal from "../components/common/Modal";
 import PageHeader from "../components/common/PageHeader";
-import { studentsApi } from "../api/management/students";
-import { ApiError } from "../lib/api";
 import type { Gender, Student, StudentInput } from "../types";
 import { formatCurrency } from "../utils/constants";
 
@@ -20,25 +18,12 @@ export default function Students() {
   const [modal, setModal] = useState<"add" | "edit" | "view" | "delete" | null>(null);
   const [selected, setSelected] = useState<Student | null>(null);
   const [viewingStudent, setViewingStudent] = useState<Student | null>(null);
-  const [isLoadingStudent, setIsLoadingStudent] = useState(false);
+  const [isLoadingStudent] = useState(false);
   const [form, setForm] = useState<StudentInput>(emptyForm);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [success, setSuccess] = useState("");
-  const [pageError, setPageError] = useState("");
-
-  const load = async () => {
-    const response = await studentsApi.getAll();
-    setStudents(Array.isArray(response) ? response : []);
-    setPageError("");
-  };
-
-  useEffect(() => { load().catch((e: unknown) => setPageError(e instanceof Error ? e.message : String(e))); }, []);
-
-  const filtered = students.filter((s) =>
-    (gender === "ALL" || s.gender === gender) &&
-    `${s.studentName} ${s.course} ${s.studentId}`.toLowerCase().includes(search.toLowerCase())
-  );
+  const [pageError] = useState("");
 
   const openAdd = () => {
     setError("");
@@ -62,61 +47,19 @@ export default function Students() {
     setModal("edit");
   };
 
-  const openView = async (studentId: number) => {
+  const openView = (studentId: number) => {
     setError("");
-    setViewingStudent(null);
-    setIsLoadingStudent(true);
+    setViewingStudent(students.find((student) => student.studentId === studentId) ?? null);
     setModal("view");
-
-    try {
-      setViewingStudent(await studentsApi.getById(studentId));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setIsLoadingStudent(false);
-    }
   };
 
-  const saveStudent = async () => {
-    try {
-      setError("");
-      setFieldErrors({});
-
-      const action = modal === "add" ? "Added" : "Updated";
-      if (modal === "add") await studentsApi.create(form);
-      if (modal === "edit" && selected) await studentsApi.update(selected.studentId, form);
-
-      await load();
-      setModal(null);
-      setSuccess(`Successfully ${action} student record.`);
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : e instanceof Error ? e.message : String(e));
-      setFieldErrors(e instanceof ApiError ? e.fieldErrors ?? {} : {});
-    }
+  const saveStudent = () => {
+    setError("TODO: implement student create and update integration.");
   };
 
-  const removeStudent = async () => {
+  const removeStudent = () => {
     if (!selected) return;
-    try {
-      setError("");
-      await studentsApi.remove(selected.studentId);
-      await load();
-      setModal(null);
-      setSuccess("Successfully deleted student record.");
-      setSelected(null);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    }
-  };
-
-  const filterGender = async (value: "ALL" | Gender) => {
-    setGender(value);
-    if (value === "ALL") {
-      await load();
-    } else {
-      const response = await studentsApi.getByGender(value);
-      setStudents(Array.isArray(response) ? response : []);
-    }
+    setError("TODO: implement student delete integration.");
   };
 
   return (
@@ -133,7 +76,7 @@ export default function Students() {
           <Search size={18} />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name, ID or course..." />
         </div>
-        <select className="student-gender-filter" value={gender} onChange={(e) => filterGender(e.target.value as "ALL" | Gender)}>
+        <select className="student-gender-filter" value={gender} onChange={(e) => setGender(e.target.value as "ALL" | Gender)}>
           <option value="ALL">All Genders</option>
           <option value="M">Male</option>
           <option value="F">Female</option>
@@ -151,24 +94,19 @@ export default function Students() {
               </tr>
             </thead>
             <tbody>
-              {filtered.map((student) => (
+              {students.map((student) => (
                 <tr key={student.studentId}>
-                  <td>#{student.studentId}</td>
-                  <td className="strong">{student.studentName}</td>
-                  <td>{student.age}</td>
-                  <td><span className={`gender-badge ${student.gender === "M" ? "male" : "female"}`}>{student.gender}</span></td>
-                  <td>{student.course}</td>
-                  <td><span className={`table-value-badge ${student.fineAmount != null && student.fineAmount > 0 ? "warning" : "neutral"}`}>{formatCurrency(student.fineAmount)}</span></td>
-                  <td>
-                    <div className="actions">
-                      <button className="action-button" title="View Student" aria-label={`View ${student.studentName}`} onClick={() => openView(student.studentId)}><Eye size={16} /></button>
-                      <button className="action-button" title="Edit" onClick={() => openEdit(student)}><Pencil size={16} /></button>
-                      <button className="action-button danger" title="Delete" onClick={() => { setSelected(student); setError(""); setModal("delete"); }}><Trash2 size={16} /></button>
-                    </div>
-                  </td>
+                  <td></td><td className="strong"></td><td></td>
+                  <td><span className="gender-badge"></span></td><td></td>
+                  <td><span className="table-value-badge"></span></td>
+                  <td><div className="actions">
+                    <button className="action-button" title="View Student" aria-label="View Student"><Eye size={16} /></button>
+                    <button className="action-button" title="Edit"><Pencil size={16} /></button>
+                    <button className="action-button danger" title="Delete"><Trash2 size={16} /></button>
+                  </div></td>
                 </tr>
               ))}
-              {filtered.length === 0 && <tr><td colSpan={7} className="empty">No students found.</td></tr>}
+              {students.length === 0 && <tr><td colSpan={7} className="empty">No students found.</td></tr>}
             </tbody>
           </table>
         </div>

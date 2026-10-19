@@ -1,29 +1,12 @@
 import type { BorrowInput, BorrowRecord } from "../../types";
-import { apiClient } from "../../lib/api";
-import { API_ENDPOINTS } from "../../utils/apiEndpoint";
-import { booksApi } from "./books";
-import { studentsApi } from "./students";
 
-/** Borrowing and returning API methods. */
+/** TODO: Implement these borrowing API methods as the integration assignment. */
+const unimplemented = (): never => {
+  throw new Error("Borrow/return API integration is not implemented.");
+};
+
 export const borrowReturnApi = {
-  getStudents: studentsApi.getAll,
-  getBooks: booksApi.getAll,
-
-  getRecords(): Promise<BorrowRecord[]> {
-    return apiClient.request<BorrowRecord[]>(API_ENDPOINTS.borrow);
-  },
-
-  borrow(input: BorrowInput): Promise<BorrowRecord> {
-    return apiClient.request<BorrowRecord>(API_ENDPOINTS.borrow, {
-      method: "POST",
-      body: JSON.stringify(input),
-    });
-  },
-
-  return(input: BorrowInput): Promise<BorrowRecord> {
-    return apiClient.request<BorrowRecord>(API_ENDPOINTS.return, {
-      method: "POST",
-      body: JSON.stringify(input),
-    });
-  },
+  getRecords(_filters: { search?: string; activeOnly?: boolean; studentId?: number; bookId?: number } = {}): Promise<BorrowRecord[]> { return unimplemented(); },
+  borrow(_input: BorrowInput): Promise<BorrowRecord> { return unimplemented(); },
+  return(_input: BorrowInput): Promise<BorrowRecord> { return unimplemented(); },
 };

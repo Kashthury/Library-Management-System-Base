@@ -7,6 +7,7 @@ export interface Student {
   gender: Gender;
   course: string;
   fineAmount: number;
+  hasActiveLoans?: boolean;
 }
 
 export interface Book {
@@ -15,6 +16,7 @@ export interface Book {
   author: string;
   category: string;
   availableQuantity: number;
+  borrowedQuantity?: number;
 }
 
 export interface BorrowRecord {
@@ -27,6 +29,8 @@ export interface BorrowRecord {
   bookId: number;
   overdueDays?: number | null;
   fineAmount?: number | null;
+  studentName?: string;
+  bookTitle?: string;
 }
 
 export interface StudentInput {

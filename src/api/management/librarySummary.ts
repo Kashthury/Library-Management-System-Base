@@ -1,10 +1,8 @@
 import type { LibrarySummary } from "../../types";
-import { apiClient } from "../../lib/api";
-import { API_ENDPOINTS } from "../../utils/apiEndpoint";
 
-/** Library summary API method. */
+/** TODO: Implement the library summary API method as the integration assignment. */
 export const librarySummaryApi = {
   get(): Promise<LibrarySummary> {
-    return apiClient.request<LibrarySummary>(API_ENDPOINTS.librarySummary);
+    throw new Error("Library summary API integration is not implemented.");
   },
 };

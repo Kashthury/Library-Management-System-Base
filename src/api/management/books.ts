@@ -1,17 +1,11 @@
 import type { Book, BookInput } from "../../types";
-import { apiClient } from "../../lib/api";
-import { API_ENDPOINTS } from "../../utils/apiEndpoint";
 
-/** Book management API methods. */
+/** TODO: Implement these book API methods as the integration assignment. */
+const unimplemented = (): never => {
+  throw new Error("Book API integration is not implemented.");
+};
+
 export const booksApi = {
-  getAll(): Promise<Book[]> {
-    return apiClient.request<Book[]>(API_ENDPOINTS.books);
-  },
-
-  create(input: BookInput): Promise<Book> {
-    return apiClient.request<Book>(API_ENDPOINTS.books, {
-      method: "POST",
-      body: JSON.stringify(input),
-    });
-  },
+  getAll(_filters: { search?: string; studentId?: number } = {}): Promise<Book[]> { return unimplemented(); },
+  create(_input: BookInput): Promise<Book> { return unimplemented(); },
 };
