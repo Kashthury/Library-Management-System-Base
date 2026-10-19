@@ -132,7 +132,7 @@ export default function BorrowReturn() {
       <div className="table-card">
         <div className="table-scroll borrow-record-scroll">
           <table>
-            <thead><tr><th>ID</th><th>Student</th><th>Book</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Overdue Days</th><th>Fine</th><th>Total Fine</th><th>Quantity</th><th>Action</th></tr></thead>
+            <thead><tr><th>ID</th><th>Student</th><th>Book</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Overdue Days</th><th>Fine</th><th>Quantity</th><th>Action</th></tr></thead>
             <tbody>
               {visibleRecords.map((record) => {
                 const student = students.find((s) => s.studentId === record.studentId);
@@ -150,19 +150,18 @@ export default function BorrowReturn() {
                     <td>{record.returnDate ?? "—"}</td>
                     <td><span className={`table-value-badge overdue ${record.overdueDays != null && record.overdueDays > 0 ? "warning" : "neutral"}`}>{record.overdueDays ?? (isActive ? "—" : "Not provided by API")}</span></td>
                     <td><span className={`table-value-badge ${record.fineAmount != null && record.fineAmount > 0 ? "warning" : "neutral"}`}>{record.fineAmount == null ? (isActive ? "—" : "Not provided by API") : formatCurrency(record.fineAmount)}</span></td>
-                    <td><span className={`table-value-badge ${student && student.fineAmount > 0 ? "warning" : "neutral"}`}>{student ? formatCurrency(student.fineAmount) : "Not provided by API"}</span></td>
                     <td><span className="table-value-badge quantity">{record.numberOfBooks}</span></td>
                     <td>{isActive ? <button className="return-row-button" onClick={() => openReturnForRecord(record)}><CornerDownLeft size={14} aria-hidden="true" />Return</button> : <span className="borrow-status returned">Returned</span>}</td>
                   </tr>
                 );
               })}
-              {visibleRecords.length === 0 && <tr><td colSpan={11} className="empty">No borrow records.</td></tr>}
+              {visibleRecords.length === 0 && <tr><td colSpan={10} className="empty">No borrow records.</td></tr>}
               {visibleRecords.length > 0 && !visibleRecords.some((record) => {
                 const student = students.find((s) => s.studentId === record.studentId);
                 const book = books.find((b) => b.bookId === record.bookId);
                 const query = search.trim().toLowerCase();
                 return !query || Boolean(student?.studentName.toLowerCase().includes(query) || book?.bookTitle.toLowerCase().includes(query));
-              }) && <tr><td colSpan={11} className="empty">No borrow records match your search.</td></tr>}
+              }) && <tr><td colSpan={10} className="empty">No borrow records match your search.</td></tr>}
             </tbody>
           </table>
         </div>
