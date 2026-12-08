@@ -7,6 +7,7 @@ export interface Student {
   gender: Gender;
   course: string;
   fineAmount: number;
+  outstandingFineAmount: number;
   hasActiveLoans?: boolean;
 }
 
@@ -29,6 +30,8 @@ export interface BorrowRecord {
   bookId: number;
   overdueDays?: number | null;
   fineAmount?: number | null;
+  outstandingFineAmount?: number | null;
+  paymentStatus?: "PAID" | "UNPAID" | "NONE";
   studentName?: string;
   bookTitle?: string;
 }
@@ -54,7 +57,11 @@ export interface BorrowInput {
   borrowDate?: string;
   dueDate?: string;
   returnDate?: string;
+  finePaymentStatus?: "PAID" | "UNPAID";
 }
+
+export interface PaymentInput { studentId: number; amount: number; paymentDate?: string; note?: string; }
+export interface PaymentRecord { paymentId: number; studentId: number; amount: number; paymentDate: string; note?: string; }
 
 export interface FineInput {
   studentId: number;

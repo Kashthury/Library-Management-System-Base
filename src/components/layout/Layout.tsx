@@ -1,4 +1,4 @@
-import { BookOpen, BookMarked, Users, ArrowLeftRight, ClipboardList } from "lucide-react";
+import { BookOpen, BookMarked, Users, ArrowLeftRight, ClipboardList, CreditCard } from "lucide-react";
 import type { ReactNode } from "react";
 
 interface LayoutProps {
@@ -11,6 +11,7 @@ const navItems = [
   { id: "students", label: "Students", icon: Users },
   { id: "books", label: "Books", icon: BookOpen },
   { id: "borrow-return", label: "Borrow / Return", icon: ArrowLeftRight },
+  { id: "payments", label: "Payments", icon: CreditCard },
   { id: "summary", label: "Library Summary", icon: ClipboardList },
 ];
 

@@ -4,6 +4,7 @@ import Students from "./pages/Students";
 import Books from "./pages/Books";
 import BorrowReturn from "./pages/BorrowReturn";
 import LibrarySummary from "./pages/LibrarySummary";
+import Payments from "./pages/Payments";
 
 export default function App() {
   const [page, setPage] = useState("students");
@@ -12,6 +13,7 @@ export default function App() {
     switch (page) {
       case "books": return <Books />;
       case "borrow-return": return <BorrowReturn />;
+      case "payments": return <Payments />;
       case "summary": return <LibrarySummary />;
       default: return <Students />;
     }
